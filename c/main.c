@@ -1,5 +1,8 @@
 #include "estudante.c"
 #include "gerenciador.c"
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 int ler_linha(const char *msg, char *buf, size_t tam) {
     printf("%s", msg);
@@ -124,6 +127,10 @@ void menu_buscar(GerenciadorNotas *g) {
 }
 
 int main(void) {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
     GerenciadorNotas gerenciador = {.quantidade = 0};
     char opcao[16];
 
